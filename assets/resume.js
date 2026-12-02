@@ -180,6 +180,16 @@
     return n.length < 3 ? n.join(' and ') : n.slice(0, -1).join(', ') + ', and ' + n[n.length - 1];
   }
 
+  // Headline and summary for a single lane. Any other selection keeps the page's own text.
+  var HEAD = {
+    data: {
+      title: 'Data, measurement, and the <em>decisions</em> behind them',
+      lede: '<strong>Eight years of data analysis and reporting across five employers.</strong> I build measurement where none existed, from billable-hour tracking in SQL Server to Power BI cost analysis that reshaped firm billing policy. An MS in Applied Data Science and an MBA, earned with a combined 3.9 GPA, sit behind the analysis.'
+    }
+  };
+  var titleEl = document.getElementById('cv-title'), ledeEl = document.getElementById('cv-lede');
+  var HEAD_DEFAULT = { title: titleEl.innerHTML, lede: ledeEl.innerHTML };
+
   // ---------- unlisted Irish version: /resume/?for=ie ----------
   // Same page, with the location line swapped for the right-to-work line used on Irish CVs.
   // Nothing on the site links here, and the canonical tag keeps search on the plain page.
@@ -285,6 +295,10 @@
       var row = tl.querySelector('.tl-row[data-role="' + role.getAttribute('data-role') + '"]');
       if (row) row.classList.toggle('off', on && n === 0);
     });
+    var head = (sel.length === 1 && HEAD[sel[0]]) || HEAD_DEFAULT;
+    titleEl.innerHTML = head.title;
+    ledeEl.innerHTML = head.lede;
+
     document.getElementById('tl-sub').textContent = on
       ? 'Roles with ' + names(sel) + ' work'
       : 'Every role, 2018 to 2026';
@@ -299,9 +313,13 @@
     });
     var baEmpty = on && !document.querySelector('.ba-item:not(.off)');
     baFig.classList.toggle('is-empty', baEmpty);
+    // A heading hides only when every entry under it is empty.
     [].forEach.call(document.querySelectorAll('.cv-two .section-title'), function (h) {
-      var next = h.nextElementSibling;
-      h.classList.toggle('is-empty', !!next && next.classList.contains('empty'));
+      var any = false;
+      for (var n = h.nextElementSibling; n && !n.classList.contains('section-title'); n = n.nextElementSibling) {
+        if (n.classList.contains('role') && !n.classList.contains('empty')) any = true;
+      }
+      h.classList.toggle('is-empty', !any);
     });
     var two = document.querySelector('.cv-two');
     two.classList.toggle('is-empty', on && !two.querySelector('.role:not(.empty)'));
