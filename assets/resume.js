@@ -60,7 +60,7 @@
       ['Claude', 'systems data hr', 'Daily use for building working tools, including an applicant tracking system and the rules research behind my payroll app.']
     ]],
     ['Supporting', [
-      ['Python and R', 'data', 'Graduate work and personal projects, including turnover modeling in R and a payroll rules app in Python.'],
+      ['Python and R', 'data', 'Graduate work and personal projects, including turnover and attrition modeling in Python and R, and a payroll rules app in Python.'],
       ['Power Automate', 'systems hr', 'Workflow automation at Norway Labs, Rizzo, and Markowitz, including an accepted-offer automation in Teams.'],
       ['Microsoft 365', 'systems ops', 'Teams, SharePoint, security groups, and file share permissions.'],
       ['Legal technology', 'systems ops', 'ProLaw and Clio administered at Rizzo. A NetDocuments migration and its access controls.']
@@ -195,7 +195,7 @@
   // Nothing on the site links here, and the canonical tag keeps search on the plain page.
   var FOR = new URLSearchParams(window.location.search).get('for') === 'ie' ? 'ie' : '';
   if (FOR) {
-    document.getElementById('loc').textContent = 'Right to work: US citizen relocating to Ireland, eligible for the Critical Skills Employment Permit.';
+    document.getElementById('loc').textContent = 'Work authorization: US citizen · Eligible for the Ireland Critical Skills Employment Permit (no labor market needs test)';
   }
 
   // ---------- build the charts once ----------
